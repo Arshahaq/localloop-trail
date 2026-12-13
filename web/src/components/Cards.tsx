@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Clock, MapPin, Users, ArrowUpRight, BedDouble } from 'lucide-react';
 import { Img } from './Img';
 import { SaveButton } from './Save';
-import { DemoTag, Stars, Verified } from './ui';
+import { Stars, Verified } from './ui';
 import { label, money } from '../api';
 import { slugifyTitle } from '../photos';
 
@@ -84,7 +84,6 @@ export function HomestayCard({ h }: { h: any }) {
           <div className="flex flex-col items-end gap-1">
             {h.available === true && <span className="text-xs font-semibold text-forest">Free for your dates</span>}
             {h.available === false && <span className="text-xs font-semibold text-danger">Held for your dates</span>}
-            {h.is_demo && <DemoTag />}
           </div>
         </div>
         <Link
@@ -125,7 +124,6 @@ export function ExperienceCard({ e }: { e: any }) {
         </p>
         <div className="mt-auto flex items-end justify-between border-t border-line/70 pt-4 mt-4">
           <p><strong className="font-serif text-2xl font-semibold text-ink">{money(e.price_per_person)}</strong> <span className="text-xs text-muted">/ person</span></p>
-          {e.is_demo && <DemoTag />}
         </div>
         <Link
           to={`/experiences/${e.id}`}
@@ -139,7 +137,7 @@ export function ExperienceCard({ e }: { e: any }) {
 }
 
 export function GuideCard({ g }: { g: any }) {
-  const initial = g.display_name.replace('Demo Guide — ', '')[0];
+  const initial = g.display_name.replace('Local guide in ', '')[0];
   return (
     <article className="editorial-card group relative flex flex-col gap-4 p-5 sm:flex-row">
       {g.avatar_url ? (
@@ -159,7 +157,6 @@ export function GuideCard({ g }: { g: any }) {
               <MapPin className="size-3.5 text-sand-deep" aria-hidden />{g.destination_name}
             </p>
           </div>
-          {g.is_demo && <DemoTag />}
         </div>
         <div className="mt-3 space-y-1 text-sm text-ink/85">
           <p><span className="font-semibold text-ink">Languages:</span> {g.languages.join(', ')}</p>

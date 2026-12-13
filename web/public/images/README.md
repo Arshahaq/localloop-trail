@@ -1,6 +1,6 @@
 # LocalLoop Image Assets
 
-Imagery is stored locally in `web/public/images/` and mapped in `web/src/photos.ts`. Photos used beside sample listings are illustrative regional images, not verified photos of an individual host or business.
+Imagery is stored locally in `web/public/images/` and mapped in `web/src/photos.ts`. Photos used beside travel listings are illustrative regional images, not verified photos of an individual host or business.
 
 ## Directories
 - `hero/` — Homepage Western Ghats photograph

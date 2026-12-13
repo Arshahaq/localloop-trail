@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Star, Loader2, BadgeCheck, FlaskConical } from 'lucide-react';
+import { Star, Loader2, BadgeCheck } from 'lucide-react';
 
 export function Button({ variant = 'primary', loading, className = '', children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'ghost' | 'sand' | 'danger'; loading?: boolean }) {
   const v = { primary: 'bg-forest text-white hover:bg-forest-deep', ghost: 'border border-line bg-white text-ink hover:border-forest', sand: 'bg-sand text-forest-deep hover:brightness-95', danger: 'border border-danger/50 text-danger bg-white hover:bg-danger/5' }[variant];
@@ -34,9 +34,6 @@ export const Stars = ({ value, count }: { value: number | string | null; count?:
     </span>
   );
 
-export const DemoTag = () => (
-  <span className="inline-flex items-center gap-1 rounded-sm bg-sand/25 px-1.5 py-0.5 text-xs font-semibold text-sand-deep"><FlaskConical className="size-3" aria-hidden />Sample data</span>
-);
 export const Verified = ({ v }: { v: string }) => v === 'verified'
   ? <span className="inline-flex items-center gap-1 text-xs font-semibold text-forest"><BadgeCheck className="size-4" aria-hidden />Verified</span>
   : <span className="text-xs text-muted">Not yet verified</span>;

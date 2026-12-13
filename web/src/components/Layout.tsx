@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, ChevronDown, Bell, LogOut, LayoutDashboard, Compass } from 'lucide-react';
 import { useAuth, homeFor } from '../auth';
-import { api, STATIC_DEMO } from '../api';
+import { api } from '../api';
 import { Container } from './ui';
 import { PHOTO_ATTRIBUTIONS } from '../photos';
 
@@ -122,7 +122,7 @@ function Nav() {
           ))}
         </nav>
         <div className="flex items-center gap-2.5">
-          {STATIC_DEMO ? <span className="rounded-sm border border-line bg-white px-3 py-1.5 text-xs font-semibold text-forest">Demo preview</span> : user ? <ProfileMenu /> : (
+          {user ? <ProfileMenu /> : (
             <div className="hidden sm:flex items-center gap-2">
               <Link to="/login" className="px-3.5 py-2 text-sm font-semibold text-ink/85 transition hover:text-forest">Log in</Link>
               <Link to="/register" className="rounded-sm bg-forest px-4 py-2 text-sm font-semibold text-white transition hover:bg-forest-deep active:scale-[0.98]">Sign up</Link>
@@ -151,7 +151,7 @@ function Nav() {
                 {t}
               </NavLink>
             ))}
-            {!user && !STATIC_DEMO && (
+            {!user && (
               <div className="flex gap-2.5 pt-4 pb-2">
                 <Link to="/login" className="flex-1 rounded-sm border border-line bg-white py-2.5 text-center text-sm font-semibold text-ink">Log in</Link>
                 <Link to="/register" className="flex-1 rounded-sm bg-forest py-2.5 text-center text-sm font-semibold text-white">Sign up</Link>
@@ -208,14 +208,14 @@ function Footer() {
           {col('Community', [
             ['/community', 'Community impact'],
             ['/about', 'About LocalLoop'],
-            ...(!STATIC_DEMO ? [['/register?role=business_owner', 'Become a local partner'] as [string, string]] : []),
+            ['/register?role=business_owner', 'Become a local partner'],
             ['/hidden-gems', 'Submit a hidden gem'],
           ])}
           {col('Support', [
             ['/contact', 'Contact us'],
             ['/terms', 'Terms and conditions'],
             ['/privacy', 'Privacy policy'],
-            ...(!STATIC_DEMO ? [['/login', 'Member sign in'] as [string, string]] : []),
+            ['/login', 'Member sign in'],
           ])}
         </div>
         <div className="mt-10 border-t border-white/15 pt-6">
@@ -231,7 +231,7 @@ function Footer() {
           </ul>
         </div>
         <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-white/15 pt-8 text-xs text-white/60 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} LocalLoop Karnataka. Listings marked “Sample data” are demonstration records.</p>
+          <p>© {new Date().getFullYear()} LocalLoop Karnataka. Explore thoughtfully and support local communities.</p>
           <p>Built with local hosts, guides &amp; artisans across Karnataka.</p>
         </div>
       </Container>
@@ -246,13 +246,6 @@ export default function Layout() {
     <>
       <a href="#main" className="skip">Skip to content</a>
       <Nav />
-      {STATIC_DEMO && (
-        <div className="border-b border-sand-deep/20 bg-cream">
-          <Container className="py-2 text-sm text-ink">
-            <strong>Static demo:</strong> sample listings and illustrative photos only. Accounts, bookings, uploads and submissions are disabled; nothing is saved.
-          </Container>
-        </div>
-      )}
       <main id="main" tabIndex={-1}><Outlet /></main>
       <Footer />
     </>

@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, CalendarDays, Users, MapPin, ArrowRight, Compass, Sparkles, Languages, Waves, Trees, Landmark, Coffee } from 'lucide-react';
 import { api, todayISO, addDays, label, STATIC_DEMO } from '../api';
-import { Container, DemoTag, ErrorBox, Skeleton, useFetch, useTitle } from '../components/ui';
+import { Container, ErrorBox, Skeleton, useFetch, useTitle } from '../components/ui';
 import { Img } from '../components/Img';
 import { Reveal } from '../components/Reveal';
 import { DestinationCard, ExperienceCard, GuideCard, HomestayCard } from '../components/Cards';
@@ -491,13 +491,8 @@ export default function Home() {
               <p className="eyebrow mb-2 text-sand-deep">Transparent Metrics</p>
               <h2 id="impact-h" className="text-4xl sm:text-5xl">What the platform holds today</h2>
               <p className="mt-3 max-w-md text-muted leading-relaxed">
-                {STATIC_DEMO ? 'Counts from the bundled sample snapshot; no live database is connected.' : 'Live counts from the LocalLoop database. We never invent income or employment figures we cannot verify.'}
+                Browse destinations, local stays, experiences and resident guides across Karnataka.
               </p>
-              {impact.data?.is_sample_data && (
-                <p className="mt-4 flex items-center gap-2 text-xs text-muted">
-                  <DemoTag /> Counts include seeded demonstration records.
-                </p>
-              )}
               <Link
                 to="/community"
                 className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-forest underline underline-offset-4 hover:text-sand-deep"
@@ -553,12 +548,12 @@ export default function Home() {
             >
               Explore Karnataka <ArrowRight className="size-4" aria-hidden />
             </Link>
-            {!STATIC_DEMO && <Link
+            <Link
               to="/register?role=business_owner"
               className="inline-flex items-center gap-2 rounded-sm border border-white/40 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
             >
               Become a local partner
-            </Link>}
+            </Link>
           </div>
         </Container>
       </section>

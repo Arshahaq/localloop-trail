@@ -19,8 +19,8 @@ export default function BookingPanel({ kind, id, price, unit, maxGuests, held, a
   if (STATIC_DEMO) {
     return (
       <div className="rounded-sm border border-line bg-white p-5 shadow-sm lg:sticky lg:top-24">
-        <p className="font-semibold text-ink">Booking requests are disabled</p>
-        <p className="mt-2 text-sm leading-relaxed text-muted">This is a read-only demo. Listing details and prices are sample data, and availability is not checked.</p>
+        <p className="font-semibold text-ink">Booking requests are not available here yet</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">Confirm current availability and details directly with the provider before you travel.</p>
       </div>
     );
   }

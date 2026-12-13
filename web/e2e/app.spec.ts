@@ -10,7 +10,6 @@ test('1. homepage loads with key sections, no broken images', async ({ page }) =
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Discover the places that feel like home');
   await expect(page.getByRole('heading', { name: /Where Karnataka begins/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: /aren’t on every map/ })).toBeVisible();
-  await expect(page.getByText('Sample data').first()).toBeVisible();
   await expect(page.getByRole('heading', { name: /next favourite place is closer than you think/i })).toBeVisible();
   expect(await brokenImages(page)).toEqual([]);
   expect(await noOverflow(page)).toBe(true);

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { LayoutDashboard, Users, ShieldCheck, MapPinned, Home, UserCheck, Sparkles, Inbox, MessageSquare, Store, BarChart3 } from 'lucide-react';
 import { api, fmtDate, label, money } from '../api';
-import { Button, DemoTag, Empty, ErrorBox, ListSkeleton, PageHead, StatusPill, useFetch, useTitle } from '../components/ui';
+import { Button, Empty, ErrorBox, ListSkeleton, PageHead, StatusPill, useFetch, useTitle } from '../components/ui';
 import { DashShell, Stat, Table, type DashLink } from '../components/Dash';
 import { useAuth } from '../auth';
 import { useToast } from '../toast';
@@ -28,7 +28,7 @@ export function AdminUsers() {
 function ListingAdmin({ type, title }: { type: 'homestays' | 'guides' | 'experiences' | 'businesses'; title: string }) {
   useTitle(title); const toast = useToast(); const { data, loading, error, reload } = useFetch(() => api<{ items: any[] }>(`/admin/listings/${type}`));
   const set = async (id: string, status: string) => { try { await api(`/admin/listings/${type}/${id}/status`, { body: { status } }); toast(status === 'published' ? 'Listing approved.' : `Listing ${status}.`); reload(); } catch (e: any) { toast(e.message, 'err'); } };
-  return <><PageHead title={title} sub="Pending listings are hidden from the public until approved." />{error ? <ErrorBox message={error} retry={reload} /> : loading ? <ListSkeleton /> : !data!.items.length ? <Empty title="Nothing here yet" /> : <Table head={['Title', 'Owner', 'Status', 'Actions']}>{data!.items.map(r => <tr key={r.id}><td className="px-4 py-3 font-semibold">{r.title} {r.is_demo && <DemoTag />}</td><td className="px-4 py-3">{r.owner_name}</td><td className="px-4 py-3"><StatusPill s={r.status} /></td><td className="flex gap-2 px-4 py-3">{r.status !== 'published' && <Button onClick={() => set(r.id, 'published')}>Approve</Button>}{r.status === 'pending' && <Button variant="danger" onClick={() => set(r.id, 'rejected')}>Reject</Button>}{r.status === 'published' && <Button variant="ghost" onClick={() => set(r.id, 'pending')}>Unpublish</Button>}</td></tr>)}</Table>}</>;
+  return <><PageHead title={title} sub="Pending listings are hidden from the public until approved." />{error ? <ErrorBox message={error} retry={reload} /> : loading ? <ListSkeleton /> : !data!.items.length ? <Empty title="Nothing here yet" /> : <Table head={['Title', 'Owner', 'Status', 'Actions']}>{data!.items.map(r => <tr key={r.id}><td className="px-4 py-3 font-semibold">{r.title}</td><td className="px-4 py-3">{r.owner_name}</td><td className="px-4 py-3"><StatusPill s={r.status} /></td><td className="flex gap-2 px-4 py-3">{r.status !== 'published' && <Button onClick={() => set(r.id, 'published')}>Approve</Button>}{r.status === 'pending' && <Button variant="danger" onClick={() => set(r.id, 'rejected')}>Reject</Button>}{r.status === 'published' && <Button variant="ghost" onClick={() => set(r.id, 'pending')}>Unpublish</Button>}</td></tr>)}</Table>}</>;
 }
 export const AdminHomestays = () => <ListingAdmin type="homestays" title="Homestay management" />;
 export const AdminGuides = () => <ListingAdmin type="guides" title="Guide management" />;
@@ -69,6 +69,6 @@ export function AdminReports() {
   useTitle('Impact and reports'); const { data, error, reload } = useFetch(() => api<any>('/admin/reports'));
   if (error) return <ErrorBox message={error} retry={reload} />; if (!data) return <ListSkeleton n={2} />;
   const bar = (rows: { k: string; n: number }[]) => { const m = Math.max(1, ...rows.map(r => r.n)); return rows.length ? <ul className="space-y-2">{rows.map(r => <li key={r.k} className="flex items-center gap-3 text-sm"><span className="w-32 capitalize">{r.k}</span><span className="h-5 rounded-sm bg-forest" style={{ width: `${(r.n / m) * 100}%`, minWidth: 8 }} /><strong>{r.n}</strong></li>)}</ul> : <Empty title="No data yet" />; };
-  return <><PageHead title="Impact and reports" sub="All figures are counts from the database." />{data.note && <p className="mb-4 flex items-center gap-2 text-sm text-muted"><DemoTag />{data.note}</p>}<div className="grid gap-4 sm:grid-cols-3"><Stat label="Published businesses" value={data.businesses} /><Stat label="Published guides" value={data.guides} /><Stat label="Hidden gems" value={data.hidden_gems} /></div>
+  return <><PageHead title="Impact and reports" sub="All figures are counts from the database." />{data.note && <p className="mb-4 flex items-center gap-2 text-sm text-muted">{data.note}</p>}<div className="grid gap-4 sm:grid-cols-3"><Stat label="Published businesses" value={data.businesses} /><Stat label="Published guides" value={data.guides} /><Stat label="Hidden gems" value={data.hidden_gems} /></div>
     <div className="mt-8 grid gap-8 lg:grid-cols-3"><section><h2 className="mb-3 text-2xl">Bookings by status</h2>{bar(data.byStatus.map((r: any) => ({ k: r.status, n: r.n })))}</section><section><h2 className="mb-3 text-2xl">By type</h2>{bar(data.byType.map((r: any) => ({ k: r.type, n: r.n })))}</section><section><h2 className="mb-3 text-2xl">By district</h2>{bar(data.byDistrict.map((r: any) => ({ k: r.district, n: r.n })))}</section></div></>;
 }

@@ -42,7 +42,7 @@ export function SubmissionForm({ onDone }: { onDone?: () => void }) {
       setFile(null);
       onDone?.();
     } catch (err) {
-      toast(err instanceof ApiError ? err.message : 'Could not submit', 'err');
+      toast(err instanceof ApiError ? err.message : STATIC_DEMO ? 'Could not save suggestion' : 'Could not submit', 'err');
     } finally {
       setBusy(false);
     }
@@ -55,8 +55,8 @@ export function SubmissionForm({ onDone }: { onDone?: () => void }) {
       <Field id="s-season" label="Best season"><input id="s-season" value={v.best_season} onChange={set('best_season')} className={inputCls} placeholder="e.g. October to February" /></Field>
       <div className="sm:col-span-2"><Field id="s-desc" label="Description" error={errs.description}><textarea id="s-desc" rows={4} value={v.description} onChange={set('description')} className={inputCls} maxLength={2000} /></Field></div>
       <div className="sm:col-span-2"><Field id="s-resp" label="Responsible tourism note" hint="How should visitors behave here? Don’t include exact coordinates of sensitive sites."><input id="s-resp" value={v.responsible_note} onChange={set('responsible_note')} className={inputCls} /></Field></div>
-      <div className="sm:col-span-2"><Field id="s-file" label="Photo (optional, JPG/PNG/WebP, max 2 MB)" error={errs.file}><input id="s-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setFile(e.target.files?.[0] ?? null)} className="text-sm" /></Field></div>
-      <div className="sm:col-span-2 flex flex-wrap items-center gap-3"><Button type="submit" loading={busy}>Submit for review</Button><span className="text-xs text-muted">Nothing is public until an admin approves it.</span></div>
+      {!STATIC_DEMO && <div className="sm:col-span-2"><Field id="s-file" label="Photo (optional, JPG/PNG/WebP, max 2 MB)" error={errs.file}><input id="s-file" type="file" accept="image/jpeg,image/png,image/webp" onChange={e => setFile(e.target.files?.[0] ?? null)} className="text-sm" /></Field></div>}
+      <div className="sm:col-span-2 flex flex-wrap items-center gap-3"><Button type="submit" loading={busy}>{STATIC_DEMO ? 'Save suggestion' : 'Submit for review'}</Button><span className="text-xs text-muted">{STATIC_DEMO ? 'Saved in this browser only. Not shared or published.' : 'Nothing is public until an admin approves it.'}</span></div>
     </form>
   );
 }
@@ -105,10 +105,10 @@ export function HiddenGems() {
       )}
       <section className="mt-16 border-t border-line pt-12" aria-labelledby="share-h">
         <h2 id="share-h" className="mb-2 text-3xl">Know a place worth sharing?</h2>
-        <p className="mb-6 max-w-prose text-muted">Registered community members can suggest hidden destinations, experiences, events and recommendations. We review every submission and don’t publish sensitive locations.</p>
+        <p className="mb-6 max-w-prose text-muted">{STATIC_DEMO ? 'Registered members can save suggestions for hidden destinations, experiences and events in this browser. Suggestions are not shared or published.' : 'Registered community members can suggest hidden destinations, experiences, events and recommendations. We review every submission and don’t publish sensitive locations.'}</p>
         {user ? <SubmissionForm /> : (
           <div className="rounded-sm border border-line bg-white p-6">
-            {STATIC_DEMO ? 'Submissions are disabled in this read-only demo.' : <><Link to="/login" state={{ from: '/hidden-gems' }} className="font-semibold text-forest underline">Log in</Link> or <Link to="/register" className="font-semibold text-forest underline">create an account</Link> to submit a place.</>}
+            <><Link to="/login" state={{ from: '/hidden-gems' }} className="font-semibold text-forest underline">Log in</Link> or <Link to="/register" className="font-semibold text-forest underline">create an account</Link> to submit a place.</>
           </div>
         )}
       </section>
@@ -184,7 +184,7 @@ export function Planner() {
         <div>
           {!plan ? <div className="rounded-sm border border-dashed border-line bg-white p-12 text-center text-muted">Your itinerary will appear here.</div> : (
             <div aria-live="polite">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-3xl">{plan.days.length}-day itinerary</h2><p className="text-sm">Estimated cost <strong>{money(plan.estimated_cost)}</strong>{plan.within_budget === true && <span className="text-forest"> · within budget</span>}{plan.within_budget === false && <span className="text-danger"> · over budget</span>}</p></div><Button onClick={save} loading={saving} disabled={STATIC_DEMO} variant="ghost">{STATIC_DEMO ? 'Saving unavailable in demo' : 'Save itinerary'}</Button></div>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-3xl">{plan.days.length}-day itinerary</h2><p className="text-sm">Estimated cost <strong>{money(plan.estimated_cost)}</strong>{plan.within_budget === true && <span className="text-forest"> · within budget</span>}{plan.within_budget === false && <span className="text-danger"> · over budget</span>}</p></div><Button onClick={save} loading={saving} variant="ghost">Save itinerary</Button></div>
               <MapView pins={pins} height="h-64" />
               <ol className="mt-6 space-y-4">{plan.days.map((d: any) => <li key={d.day} className="rounded-sm border border-line bg-white p-5"><h3 className="text-xl">Day {d.day} · {d.destination}</h3><ul className="mt-2 divide-y divide-line text-sm">{d.items.map((i: any, k: number) => <li key={k} className="flex justify-between gap-3 py-2"><span><span className="capitalize text-muted">{i.type}</span> · {i.label}</span><span>{i.cost ? money(i.cost) : 'Free'}</span></li>)}</ul></li>)}</ol>
               <ul className="mt-4 space-y-1 text-sm text-muted">{plan.notes.map((n: string) => <li key={n}>{n}</li>)}</ul>
@@ -266,7 +266,8 @@ export function Login() {
     >
       <p className="eyebrow mb-2 text-sand-deep">Welcome Back</p>
       <h1 className="text-4xl">Log in</h1>
-      <p className="mt-1.5 text-sm text-muted">Access your bookings, saved places, or host dashboard.</p>
+      <p className="mt-1.5 text-sm text-muted">Access your saved places, trip plans, or business profile.</p>
+      <p className="mt-2 text-xs text-muted">Your account is available in the browser where it was created. Use a unique password.</p>
       <form onSubmit={submit} noValidate className="mt-6 space-y-4">
         <Field id="l-e" label="Email" error={errs.email}><input id="l-e" type="email" autoComplete="email" value={email} onChange={e => setEmail(e.target.value)} className={inputCls} /></Field>
         <Field id="l-p" label="Password" error={errs.password}><input id="l-p" type="password" autoComplete="current-password" value={password} onChange={e => setPassword(e.target.value)} className={inputCls} /></Field>
@@ -303,7 +304,7 @@ export function Register() {
       const { user } = await api('/auth/register', { body: v });
       setUser(user);
       toast('Account created. Welcome to LocalLoop.');
-      nav(homeFor(user.role), { replace: true });
+      nav(user.role === 'business_owner' ? '/business/profile' : homeFor(user.role), { replace: true });
     } catch (x) {
       setErrs({ form: x instanceof ApiError ? x.message : 'Could not register' });
     } finally {
@@ -319,6 +320,7 @@ export function Register() {
     >
       <p className="eyebrow mb-2 text-sand-deep">Join LocalLoop</p>
       <h1 className="text-4xl">Create your account</h1>
+      <p className="mt-2 text-xs text-muted">Accounts are saved in this browser and do not sync to other devices. Use a unique password.</p>
       <form onSubmit={submit} noValidate className="mt-6 space-y-4">
         <fieldset className="grid grid-cols-2 gap-2.5">
           <legend className="mb-1.5 text-sm font-semibold">I am a</legend>
@@ -355,16 +357,16 @@ export function Forgot() {
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
   const [stage, setStage] = useState<'ask' | 'reset' | 'done'>('ask');
-  const [dev, setDev] = useState('');
+  const [recoveryCode, setRecoveryCode] = useState('');
   const ask = async (e: React.FormEvent) => {
     e.preventDefault(); setErr('');
     if (!/^\S+@\S+\.\S+$/.test(email)) return setErr('Enter a valid email address');
-    try { const r = await api<any>('/auth/forgot', { body: { email } }); setMsg(r.message); if (r.devResetToken) setDev(r.devResetToken); setStage('reset'); }
+    try { const r = await api<any>('/auth/forgot', { body: { email } }); setMsg(r.message); setRecoveryCode(r.recoveryCode ?? ''); if (r.recoveryCode) setStage('reset'); }
     catch (x: any) { setErr(x.message); }
   };
   const reset = async (e: React.FormEvent) => {
     e.preventDefault(); setErr('');
-    try { await api('/auth/reset', { body: { token: token || dev, password: pw } }); toast('Password updated. You can log in now.'); setStage('done'); }
+    try { await api('/auth/reset', { body: { token: token || recoveryCode, password: pw } }); toast('Password updated. You can log in now.'); setStage('done'); }
     catch (x: any) { setErr(x.message); }
   };
   return (
@@ -375,8 +377,8 @@ export function Forgot() {
     >
       <p className="eyebrow mb-2 text-sand-deep">Account Recovery</p>
       <h1 className="text-4xl">Reset your password</h1>
-      {stage === 'ask' && <form onSubmit={ask} noValidate className="mt-6 space-y-4"><Field id="f-e" label="Email" error={err}><input id="f-e" type="email" value={email} onChange={e => setEmail(e.target.value)} className={inputCls} /></Field><Button type="submit" className="w-full">Send reset link</Button></form>}
-      {stage === 'reset' && <form onSubmit={reset} noValidate className="mt-6 space-y-4"><p className="text-sm">{msg}</p>{dev && <p className="rounded-sm bg-sand/20 p-3 text-xs">Development mode: no email service is configured, so the reset token is shown here: <code data-testid="dev-token" className="break-all">{dev}</code></p>}{!dev && <Field id="f-t" label="Reset token from your email"><input id="f-t" value={token} onChange={e => setToken(e.target.value)} className={inputCls} /></Field>}<Field id="f-p" label="New password" error={err}><input id="f-p" type="password" autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} className={inputCls} /></Field><Button type="submit" className="w-full">Set new password</Button></form>}
+      {stage === 'ask' && <form onSubmit={ask} noValidate className="mt-6 space-y-4"><Field id="f-e" label="Email" error={err}><input id="f-e" type="email" value={email} onChange={e => setEmail(e.target.value)} className={inputCls} /></Field><Button type="submit" className="w-full">Generate recovery code</Button>{msg && <p role="status" className="text-sm text-muted">{msg}</p>}</form>}
+      {stage === 'reset' && <form onSubmit={reset} noValidate className="mt-6 space-y-4"><p className="text-sm">{msg}</p>{recoveryCode ? <p className="rounded-sm bg-sand/20 p-3 text-xs">Recovery code for this browser: <code className="break-all">{recoveryCode}</code></p> : <Field id="f-t" label="Recovery code"><input id="f-t" value={token} onChange={e => setToken(e.target.value)} className={inputCls} /></Field>}<Field id="f-p" label="New password" error={err}><input id="f-p" type="password" autoComplete="new-password" value={pw} onChange={e => setPw(e.target.value)} className={inputCls} /></Field><Button type="submit" className="w-full">Set new password</Button></form>}
       {stage === 'done' && <p className="mt-6"><Link to="/login" className="font-semibold text-forest underline">Go to log in</Link></p>}
     </AuthSplit>
   );

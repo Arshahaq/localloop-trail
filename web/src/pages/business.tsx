@@ -15,7 +15,7 @@ export const BusinessShell = () => <DashShell title="Business" links={links} />;
 
 export function BizOverview() {
   useTitle('Business overview'); const a = useFetch(() => api<any>('/business/analytics')); const l = useFetch(() => api<any>('/business/listings'));
-  const n = l.data ? l.data.homestays.length + l.data.guides.length + l.data.experiences.length : 0;
+  const n = l.data ? l.data.homestays.length + l.data.guides.length + l.data.experiences.length + l.data.businesses.length : 0;
   const pending = l.data ? [...l.data.homestays, ...l.data.guides, ...l.data.experiences, ...l.data.businesses].filter((x: any) => x.status === 'pending').length : 0;
   return <><PageHead title="Overview" />{a.error ? <ErrorBox message={a.error} retry={a.reload} /> : <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><Stat label="Awaiting your reply" value={a.data?.pending ?? '–'} /><Stat label="Active bookings" value={a.data?.active ?? '–'} /><Stat label="Completed" value={a.data?.completed ?? '–'} /><Stat label="Listings" value={n} note={pending ? `${pending} awaiting admin approval` : undefined} /></div>}{(a.data?.pending ?? 0) > 0 && <p className="mt-6"><Link to="/business/requests" className="font-semibold text-forest underline">Respond to {a.data.pending} pending request(s)</Link></p>}</>;
 }
@@ -114,15 +114,15 @@ export function BizProfile() {
     if (!v.destination_id) er.destination_id = 'Choose a destination'; if (v.name.trim().length < 3) er.name = 'Enter the business name'; if (v.description.trim().length < 20) er.description = 'Describe it in at least 20 characters';
     if (v.contact_email && !/^\S+@\S+\.\S+$/.test(v.contact_email)) er.contact_email = 'Enter a valid email'; if (v.contact_phone && !/^[0-9+\-\s]{7,20}$/.test(v.contact_phone)) er.contact_phone = 'Enter a valid phone number';
     setErrs(er); if (Object.keys(er).length) return; setBusy(true);
-    try { await api('/business/businesses', { body: v }); toast('Business submitted for admin approval.'); l.reload(); setV({ ...v, name: '', description: '' }); } catch (x) { toast(x instanceof ApiError ? x.message : 'Failed', 'err'); } finally { setBusy(false); }
+    try { await api('/business/businesses', { body: v }); toast('Business profile saved in this browser.'); l.reload(); setV({ ...v, name: '', description: '' }); } catch (x) { toast(x instanceof ApiError ? x.message : 'Failed', 'err'); } finally { setBusy(false); }
   };
-  return <><PageHead title="Business profile" sub="Register a local business: a kitchen, craft shop or tourism service." />
+  return <><PageHead title="Business profile" sub="Create a local business profile. It is saved in this browser and does not appear in public listings." />
     {(l.data?.businesses.length ?? 0) > 0 && <ul className="mb-8 space-y-2">{l.data.businesses.map((b: any) => <li key={b.id} className="flex items-center justify-between rounded-sm border border-line bg-white p-4"><span><strong>{b.name}</strong><span className="block text-sm text-muted">{label(b.category)}</span></span><span className="flex items-center gap-3"><Verified v={b.verification} /><StatusPill s={b.status} /></span></li>)}</ul>}
     <form onSubmit={submit} noValidate className="grid max-w-2xl gap-4"><Field id="bp-n" label="Business name" error={errs.name}><input id="bp-n" value={v.name} onChange={set('name')} className={inputCls} /></Field>
       <div className="grid gap-3 sm:grid-cols-2"><Field id="bp-c" label="Category"><select id="bp-c" value={v.category} onChange={set('category')} className={inputCls}>{['food', 'handicrafts', 'art_culture', 'local_shopping', 'traditional_activities', 'tourism_services'].map(c => <option key={c} value={c}>{label(c)}</option>)}</select></Field><Field id="bp-d" label="Destination" error={errs.destination_id}><select id="bp-d" value={v.destination_id} onChange={set('destination_id')} className={inputCls}><option value="">Choose…</option>{(dests.data?.items ?? []).map(d => <option key={d.id} value={d.id}>{d.name}</option>)}</select></Field></div>
       <Field id="bp-ds" label="Description" error={errs.description}><textarea id="bp-ds" rows={4} value={v.description} onChange={set('description')} className={inputCls} /></Field>
       <div className="grid gap-3 sm:grid-cols-2"><Field id="bp-p" label="Phone" error={errs.contact_phone}><input id="bp-p" value={v.contact_phone} onChange={set('contact_phone')} className={inputCls} /></Field><Field id="bp-e" label="Email" error={errs.contact_email}><input id="bp-e" value={v.contact_email} onChange={set('contact_email')} className={inputCls} /></Field></div>
-      <Field id="bp-a" label="Address"><input id="bp-a" value={v.address} onChange={set('address')} className={inputCls} /></Field><div><Button type="submit" loading={busy}>Submit business</Button></div></form></>;
+      <Field id="bp-a" label="Address"><input id="bp-a" value={v.address} onChange={set('address')} className={inputCls} /></Field><div><Button type="submit" loading={busy}>Save business profile</Button></div></form></>;
 }
 
 export function Verification() {

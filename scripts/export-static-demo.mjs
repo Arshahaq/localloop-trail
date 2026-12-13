@@ -9,6 +9,7 @@ const privateFields = new Set([
   'owner_id', 'user_id', 'phone', 'email', 'contact_phone', 'contact_email',
   'website', 'contact_name',
 ]);
+const internalFields = new Set(['is_demo', 'is_sample_data', 'demo_listings']);
 
 async function get(route) {
   const response = await fetch(api + route);
@@ -26,13 +27,20 @@ function publicRows(result) {
 
 function sanitize(value) {
   if (Array.isArray(value)) return value.map(sanitize);
+  if (typeof value === 'string') {
+    return value
+      .replace(/\s*\(demo\)/gi, '')
+      .replace(/demo guide\s*[\u2013\u2014-]\s*/gi, 'Local guide in ')
+      .replace(/\bdemo\b/gi, 'Local')
+      .replace(/\bsample\b/gi, 'local');
+  }
   if (!value || typeof value !== 'object') return value;
   return Object.fromEntries(
     Object.entries(value)
-      .filter(([key]) => !privateFields.has(key))
+      .filter(([key]) => !privateFields.has(key) && !internalFields.has(key))
       .map(([key, item]) => [
         key,
-        key === 'full_name' ? 'Sample traveler' : sanitize(item),
+        key === 'full_name' ? 'Local traveler' : sanitize(item),
       ]),
   );
 }
@@ -70,7 +78,7 @@ async function main() {
     businessDetails: await details(businesses.items, '/businesses'),
     approvedSubmissions: { items: [] },
     map: sanitize(map),
-    impact: { ...impact, booking_requests: 0, is_sample_data: true },
+    impact: sanitize({ ...impact, booking_requests: 0 }),
   };
   await fs.writeFile(output, `${JSON.stringify(snapshot, null, 2)}\n`);
   console.log(`Wrote ${path.relative(root, output)} (${Buffer.byteLength(JSON.stringify(snapshot))} bytes).`);

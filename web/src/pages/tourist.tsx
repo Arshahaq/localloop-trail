@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { LayoutDashboard, CalendarCheck, Heart, Star, UserRound, Bell, Map as MapIcon, Send } from 'lucide-react';
-import { api, fmtDate, label, money, ApiError } from '../api';
+import { api, fmtDate, label, money, ApiError, STATIC_DEMO } from '../api';
 import { Button, Dialog, Empty, ErrorBox, Field, ListSkeleton, PageHead, Stars, StatusPill, inputCls, useFetch, useTitle } from '../components/ui';
 import { DashShell, Stat, type DashLink } from '../components/Dash';
 import { SubmissionForm } from './community';
@@ -91,7 +91,7 @@ export function Trips() {
 }
 export function MySubmissions() {
   useTitle('My submissions'); const { data, loading, reload } = useFetch(() => api<{ items: any[] }>('/submissions/mine'));
-  return <><PageHead title="My submissions" sub="Everything you share is reviewed before it appears publicly." /><SubmissionForm onDone={reload} /><h2 className="mb-3 mt-8 text-2xl">Status</h2>{loading ? <ListSkeleton n={1} /> : !data!.items.length ? <Empty title="No submissions yet" /> : <ul className="space-y-3">{data!.items.map(s => <li key={s.id} className="flex items-center justify-between gap-3 rounded-sm border border-line bg-white p-4"><span><strong>{s.title}</strong><span className="block text-sm text-muted">{label(s.kind)} · {s.district}{s.moderator_note && ` · Note: ${s.moderator_note}`}</span></span><StatusPill s={s.status} /></li>)}</ul>}</>;
+  return <><PageHead title="My submissions" sub={STATIC_DEMO ? 'Suggestions are saved in this browser only and are not shared or published.' : 'Everything you share is reviewed before it appears publicly.'} /><SubmissionForm onDone={reload} /><h2 className="mb-3 mt-8 text-2xl">Status</h2>{loading ? <ListSkeleton n={1} /> : !data!.items.length ? <Empty title="No submissions yet" /> : <ul className="space-y-3">{data!.items.map(s => <li key={s.id} className="flex items-center justify-between gap-3 rounded-sm border border-line bg-white p-4"><span><strong>{s.title}</strong><span className="block text-sm text-muted">{label(s.kind)} · {s.district}{s.moderator_note && ` · Note: ${s.moderator_note}`}</span></span><StatusPill s={s.status} /></li>)}</ul>}</>;
 }
 export function Notifications() {
   useTitle('Notifications'); const { data, loading, error, reload } = useFetch(() => api<{ items: any[]; unread: number }>('/notifications'));

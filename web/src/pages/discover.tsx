@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { List, Map as MapIcon, Sun, Leaf, MapPin, Clock, Users, BedDouble, Calendar, Sparkles } from 'lucide-react';
 import { api, label, fmtDate, STATIC_DEMO } from '../api';
-import { Container, DemoTag, Empty, ErrorBox, Field, ListSkeleton, PageHead, Skeleton, Stars, Verified, inputCls, useFetch, useTitle } from '../components/ui';
+import { Container, Empty, ErrorBox, Field, ListSkeleton, PageHead, Skeleton, Stars, Verified, inputCls, useFetch, useTitle } from '../components/ui';
 import { DestinationCard, ExperienceCard, GuideCard, HomestayCard } from '../components/Cards';
 import MapView, { type Pin } from '../components/MapView';
 import BookingPanel from '../components/Booking';
@@ -196,7 +196,7 @@ export function Homestays() {
   return (
     <Container className="py-12">
       <p className="eyebrow mb-2 text-sand-deep">Local Hospitality</p>
-      <PageHead title="Homestays" sub={STATIC_DEMO ? 'Sample listings and prices only. Live dates and booking availability are not available in this demo.' : 'Rooms, cottages and estate bungalows run by local hosts. Add dates to check availability.'} />
+      <PageHead title="Homestays" sub="Rooms, cottages and estate bungalows run by local hosts. Contact providers to confirm current availability." />
       <form role="search" onSubmit={e => e.preventDefault()} className="mb-8 grid gap-3 rounded-sm border border-line bg-white p-5 shadow-xs sm:grid-cols-3 lg:grid-cols-6 lg:items-end">
         <Field id="h-s" label="Search"><input id="h-s" type="search" value={f.search} onChange={e => set('search', e.target.value)} placeholder="Name or area" className={inputCls} /></Field>
         <Field id="h-d" label="Destination"><select id="h-d" value={f.destination} onChange={e => set('destination', e.target.value)} className={sel}><option value="">Anywhere</option>{(dests.data?.items ?? []).map(d => <option key={d.slug} value={d.slug}>{d.name}</option>)}</select></Field>
@@ -207,7 +207,7 @@ export function Homestays() {
         <Field id="h-g" label="Guests"><input id="h-g" type="number" min={1} max={30} value={f.guests} onChange={e => set('guests', e.target.value)} className={inputCls} /></Field>
         <Field id="h-sort" label="Sort"><select id="h-sort" value={f.sort} onChange={e => set('sort', e.target.value)} className={sel}><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="rating">Top rated</option></select></Field>
       </form>
-      {list.error ? <ErrorBox message={list.error} retry={list.reload} /> : list.loading ? <ListSkeleton n={3} /> : !list.data!.items.length ? <Empty title="No homestays found">{STATIC_DEMO ? 'Try another search or destination.' : 'Try different dates or fewer guests.'}</Empty>
+      {list.error ? <ErrorBox message={list.error} retry={list.reload} /> : list.loading ? <ListSkeleton n={3} /> : !list.data!.items.length ? <Empty title="No homestays found">Try another search or destination.</Empty>
         : <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{list.data!.items.map(h => <HomestayCard key={h.id} h={h} />)}</div>}
     </Container>
   );
@@ -230,7 +230,7 @@ export function HomestayDetail() {
       </div>
       <div className="mt-10 grid gap-12 lg:grid-cols-[1.6fr_1fr]">
         <div>
-          <div className="flex flex-wrap items-center gap-3"><h1 className="text-4xl sm:text-5xl">{h.title}</h1>{h.is_demo && <DemoTag />}</div>
+          <div className="flex flex-wrap items-center gap-3"><h1 className="text-4xl sm:text-5xl">{h.title}</h1></div>
           <p className="mt-2.5 flex flex-wrap items-center gap-3 text-muted">
             <span className="flex items-center gap-1.5"><MapPin className="size-4 text-sand-deep" aria-hidden /><Link className="underline hover:text-forest" to={`/explore/${h.destination_slug}`}>{h.destination_name}</Link>, {h.district}</span>
             {h.avg_rating != null && <Stars value={h.avg_rating} count={h.review_count} />}
@@ -261,14 +261,14 @@ export function Guides() {
   return (
     <Container className="py-12">
       <p className="eyebrow mb-2 text-sand-deep">Resident Experts</p>
-      <PageHead title="Local guides" sub={STATIC_DEMO ? 'Sample guide profiles only. Booking availability is not checked in this demo.' : 'Guides who live in the destinations they show you.'} />
+      <PageHead title="Local guides" sub="Guides who live in the destinations they show you. Contact them to confirm availability." />
       <form role="search" onSubmit={e => e.preventDefault()} className="mb-8 grid gap-3 rounded-sm border border-line bg-white p-5 shadow-xs sm:grid-cols-4 sm:items-end">
         <Field id="g-s" label="Search"><input id="g-s" type="search" value={f.search} onChange={e => set('search', e.target.value)} placeholder="Name or speciality" className={inputCls} /></Field>
         <Field id="g-d" label="Destination"><select id="g-d" value={f.destination} onChange={e => set('destination', e.target.value)} className={sel}><option value="">Anywhere</option>{(dests.data?.items ?? []).map(d => <option key={d.slug} value={d.slug}>{d.name}</option>)}</select></Field>
         <Field id="g-l" label="Language"><select id="g-l" value={f.language} onChange={e => set('language', e.target.value)} className={sel}><option value="">Any</option>{['English', 'Kannada', 'Hindi', 'Kodava', 'Konkani'].map(l => <option key={l}>{l}</option>)}</select></Field>
         {!STATIC_DEMO && <Field id="g-date" label="Available on"><input id="g-date" type="date" value={f.date} onChange={e => set('date', e.target.value)} className={inputCls} /></Field>}
       </form>
-      {list.error ? <ErrorBox message={list.error} retry={list.reload} /> : list.loading ? <ListSkeleton /> : !list.data!.items.length ? <Empty title="No guides match">{STATIC_DEMO ? 'Try another language or destination.' : 'Try another language or date.'}</Empty> : <div className="grid gap-5 md:grid-cols-2">{list.data!.items.map(g => <GuideCard key={g.id} g={g} />)}</div>}
+      {list.error ? <ErrorBox message={list.error} retry={list.reload} /> : list.loading ? <ListSkeleton /> : !list.data!.items.length ? <Empty title="No guides match">Try another language or destination.</Empty> : <div className="grid gap-5 md:grid-cols-2">{list.data!.items.map(g => <GuideCard key={g.id} g={g} />)}</div>}
     </Container>
   );
 }
@@ -291,11 +291,11 @@ export function GuideDetail() {
               <img src={g.avatar_url} alt={g.display_name} className="size-20 rounded-full object-cover border border-line" />
             ) : (
               <div className="grid size-20 place-items-center rounded-full bg-forest font-serif text-3xl text-white ring-4 ring-cream" aria-hidden>
-                {g.display_name.replace('Demo Guide — ', '')[0]}
+                {g.display_name.replace('Local guide in ', '')[0]}
               </div>
             )}
             <div>
-              <div className="flex flex-wrap items-center gap-3"><h1 className="text-4xl sm:text-5xl">{g.display_name}</h1>{g.is_demo && <DemoTag />}</div>
+              <div className="flex flex-wrap items-center gap-3"><h1 className="text-4xl sm:text-5xl">{g.display_name}</h1></div>
               <p className="mt-2 flex flex-wrap items-center gap-3 text-muted">
                 <span className="flex items-center gap-1"><MapPin className="size-4 text-sand-deep" aria-hidden />{g.destination_name}</span>
                 <Verified v={g.verification} />
@@ -310,7 +310,7 @@ export function GuideDetail() {
             <div className="rounded-sm border border-line bg-white p-4"><dt className="eyebrow text-muted">Experience</dt><dd className="mt-1.5 text-sm font-medium">{g.years_experience} years</dd></div>
           </dl>
           {STATIC_DEMO
-            ? <p className="mt-5 flex items-center gap-2 text-sm text-muted"><Calendar className="size-4 text-forest" aria-hidden />Availability is not checked in this demo.</p>
+            ? <p className="mt-5 flex items-center gap-2 text-sm text-muted"><Calendar className="size-4 text-forest" aria-hidden />Confirm availability directly before booking.</p>
             : <p className="mt-5 flex items-center gap-2 text-sm text-muted"><Calendar className="size-4 text-forest" aria-hidden />Open on {g.available_days.length} upcoming days. The booking form checks every day you select.</p>}
           <h2 className="mt-10 text-3xl">Reviews</h2>
           {g.reviews.length ? <ul className="mt-4 space-y-4">{g.reviews.map((r: any, i: number) => <li key={i} className="rounded-sm border border-line bg-white p-5"><Stars value={r.rating} /><p className="mt-2">{r.body}</p><p className="mt-2 text-xs text-muted">{r.full_name}. Verified completed booking.</p></li>)}</ul> : <p className="mt-2 text-sm text-muted">No reviews yet.</p>}
@@ -359,7 +359,7 @@ export function ExperienceDetail() {
             <div className="absolute right-4 top-4"><SaveButton type="experience" id={e.id} name={e.title} /></div>
           </div>
           <span className="eyebrow inline-flex items-center gap-1.5 text-sand-deep"><Sparkles className="size-3.5" aria-hidden />{label(e.category)}</span>
-          <div className="mt-2 flex flex-wrap items-center gap-3"><h1 className="text-4xl sm:text-5xl">{e.title}</h1>{e.is_demo && <DemoTag />}</div>
+          <div className="mt-2 flex flex-wrap items-center gap-3"><h1 className="text-4xl sm:text-5xl">{e.title}</h1></div>
           <p className="mt-2.5 flex flex-wrap items-center gap-2 text-muted">
             Hosted by <strong className="text-ink">{e.provider_name}</strong> · <Link className="underline hover:text-forest" to={`/explore/${e.destination_slug}`}>{e.destination_name}</Link>
             {e.avg_rating != null && <Stars value={e.avg_rating} count={e.review_count} />}
@@ -402,7 +402,6 @@ export function Businesses() {
             <li key={b.id} className="editorial-card p-6">
               <div className="flex items-start justify-between gap-2">
                 <h2 className="text-2xl"><Link className="hover:text-forest" to={`/businesses/${b.id}`}>{b.name}</Link></h2>
-                {b.is_demo && <DemoTag />}
               </div>
               <p className="mt-1 text-sm font-medium text-sand-deep">{label(b.category)} · {b.destination_name}</p>
               <p className="mt-3 text-sm leading-relaxed text-ink/85">{b.description}</p>
@@ -429,7 +428,7 @@ export function BusinessDetail() {
       <nav aria-label="Breadcrumb" className="mb-4 text-xs font-semibold uppercase tracking-widest text-muted">
         <Link to="/businesses" className="hover:text-forest underline underline-offset-4">Local businesses</Link> / {b.destination_name}
       </nav>
-      <div className="flex flex-wrap items-center gap-3"><h1 className="text-4xl sm:text-5xl">{b.name}</h1>{b.is_demo && <DemoTag />}</div>
+      <div className="flex flex-wrap items-center gap-3"><h1 className="text-4xl sm:text-5xl">{b.name}</h1></div>
       <p className="mt-2 text-muted">{label(b.category)} · {b.destination_name}</p>
       <div className="mt-3"><Verified v={b.verification} /></div>
       <p className="mt-6 text-lg leading-relaxed text-ink/90">{b.description}</p>
