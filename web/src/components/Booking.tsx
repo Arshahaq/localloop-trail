@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { api, addDays, money, todayISO, ApiError } from '../api';
+import { api, addDays, money, todayISO, ApiError, STATIC_DEMO } from '../api';
 import { useAuth } from '../auth';
 import { useToast } from '../toast';
 import { Button, Field, inputCls } from './ui';
@@ -16,6 +16,14 @@ export default function BookingPanel({ kind, id, price, unit, maxGuests, held, a
   const nights = start && end ? Math.round((Date.parse(end) - Date.parse(start)) / 86400000) : 0;
   const units = kind === 'homestay' ? nights : kind === 'guide' ? (start && end ? nights + 1 : 0) : guests;
   const total = Math.max(0, units) * price * (kind === 'experience' ? 1 : 1);
+  if (STATIC_DEMO) {
+    return (
+      <div className="rounded-sm border border-line bg-white p-5 shadow-sm lg:sticky lg:top-24">
+        <p className="font-semibold text-ink">Booking requests are disabled</p>
+        <p className="mt-2 text-sm leading-relaxed text-muted">This is a read-only demo. Listing details and prices are sample data, and availability is not checked.</p>
+      </div>
+    );
+  }
 
   const validate = () => {
     const e: Record<string, string> = {};

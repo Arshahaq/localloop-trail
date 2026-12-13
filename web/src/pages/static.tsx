@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { api } from '../api';
+import { api, STATIC_DEMO } from '../api';
 import { Button, Container, DemoTag, ErrorBox, Field, Skeleton, inputCls, useFetch, useTitle } from '../components/ui';
 import { useToast } from '../toast';
 import { Home, Compass, Utensils, Palette, ShieldCheck } from 'lucide-react';
@@ -20,10 +20,10 @@ export const About = () => (
     <p>LocalLoop helps travellers experience Karnataka through the people who live there: homestay hosts, guides, artisans, home cooks and small businesses.</p>
     <p>Most travel sites concentrate demand on a handful of famous places. We start from the other end: lesser-known destinations, local ownership, and responsible-travel guidance on every listing.</p>
     <h2>How it works</h2>
-    <p>You send a booking request. The host accepts or declines, and you see the status in your dashboard. LocalLoop does not take payments in this prototype. Payment is arranged directly with the host after acceptance.</p>
+    <p>{STATIC_DEMO ? 'The public demo is read-only: browse sample destinations, listings and maps, or build an itinerary from the bundled data. Accounts, bookings and submissions are disabled.' : 'You send a booking request. The host accepts or declines, and you see the status in your dashboard. LocalLoop does not take payments in this prototype. Payment is arranged directly with the host after acceptance.'}</p>
     <h2>About this project</h2>
-    <p>LocalLoop is a VTU 3rd semester community project. All providers shown are <DemoTag /> demonstration records unless clearly marked otherwise. They are not real, verified businesses.</p>
-    <p><Link to="/planner">Try the trip planner</Link> or <Link to="/register?role=business_owner">list your business</Link>.</p>
+    <p>LocalLoop is a VTU 3rd semester community project. {STATIC_DEMO ? <>All listings shown are <DemoTag /> sample records, not real providers.</> : <>All providers shown are <DemoTag /> demonstration records unless clearly marked otherwise. They are not real, verified businesses.</>}</p>
+    <p><Link to="/planner">Try the trip planner</Link>{!STATIC_DEMO && <> or <Link to="/register?role=business_owner">list your business</Link></>}.</p>
   </Prose>
 );
 
@@ -46,7 +46,7 @@ export function Community() {
             <p className="eyebrow mb-3 text-sand-deep">Community-First Tourism</p>
             <h1 className="text-4xl sm:text-6xl">Community impact</h1>
             <p className="mt-4 max-w-prose text-lg leading-relaxed text-muted">
-              We only report what the platform can actually measure. We don’t claim jobs created or income generated until real bookings and payments exist to back those numbers.
+              {STATIC_DEMO ? 'These counts come from a bundled sample snapshot, not live activity. No jobs or income figures are inferred from the sample records.' : 'We only report what the platform can actually measure. We don’t claim jobs created or income generated until real bookings and payments exist to back those numbers.'}
             </p>
           </div>
           <div className="overflow-hidden rounded-sm border border-line">

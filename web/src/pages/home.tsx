@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Search, CalendarDays, Users, MapPin, ArrowRight, Compass, Sparkles, Languages, Waves, Trees, Landmark, Coffee } from 'lucide-react';
-import { api, todayISO, addDays, label } from '../api';
+import { api, todayISO, addDays, label, STATIC_DEMO } from '../api';
 import { Container, DemoTag, ErrorBox, Skeleton, useFetch, useTitle } from '../components/ui';
 import { Img } from '../components/Img';
 import { Reveal } from '../components/Reveal';
@@ -99,31 +99,35 @@ function SearchBox({ names }: { names: string[] }) {
           />
         </label>
 
-        <label className={field}>
-          <CalendarDays className="size-4 shrink-0 text-forest" aria-hidden />
-          <span className="sr-only">{tab === 'homestays' ? 'Check-in' : 'Date'}</span>
-          <input
-            type="date"
-            min={todayISO()}
-            value={inD}
-            onChange={e => { setIn(e.target.value); if (outD && outD <= e.target.value) setOut(''); }}
-            className="w-full bg-transparent text-sm text-ink focus:outline-none"
-          />
-        </label>
+        {!STATIC_DEMO && (
+          <label className={field}>
+            <CalendarDays className="size-4 shrink-0 text-forest" aria-hidden />
+            <span className="sr-only">{tab === 'homestays' ? 'Check-in' : 'Date'}</span>
+            <input
+              type="date"
+              min={todayISO()}
+              value={inD}
+              onChange={e => { setIn(e.target.value); if (outD && outD <= e.target.value) setOut(''); }}
+              className="w-full bg-transparent text-sm text-ink focus:outline-none"
+            />
+          </label>
+        )}
 
         {tab === 'homestays' ? (
           <>
-            <label className={field}>
-              <CalendarDays className="size-4 shrink-0 text-forest" aria-hidden />
-              <span className="sr-only">Check-out</span>
-              <input
-                type="date"
-                min={inD ? addDays(inD, 1) : todayISO()}
-                value={outD}
-                onChange={e => setOut(e.target.value)}
-                className="w-full bg-transparent text-sm text-ink focus:outline-none"
-              />
-            </label>
+            {!STATIC_DEMO && (
+              <label className={field}>
+                <CalendarDays className="size-4 shrink-0 text-forest" aria-hidden />
+                <span className="sr-only">Check-out</span>
+                <input
+                  type="date"
+                  min={inD ? addDays(inD, 1) : todayISO()}
+                  value={outD}
+                  onChange={e => setOut(e.target.value)}
+                  className="w-full bg-transparent text-sm text-ink focus:outline-none"
+                />
+              </label>
+            )}
             <label className={field}>
               <Users className="size-4 shrink-0 text-forest" aria-hidden />
               <span className="sr-only">Guests</span>
@@ -487,7 +491,7 @@ export default function Home() {
               <p className="eyebrow mb-2 text-sand-deep">Transparent Metrics</p>
               <h2 id="impact-h" className="text-4xl sm:text-5xl">What the platform holds today</h2>
               <p className="mt-3 max-w-md text-muted leading-relaxed">
-                Live counts from the LocalLoop database. We never invent income or employment figures we cannot verify.
+                {STATIC_DEMO ? 'Counts from the bundled sample snapshot; no live database is connected.' : 'Live counts from the LocalLoop database. We never invent income or employment figures we cannot verify.'}
               </p>
               {impact.data?.is_sample_data && (
                 <p className="mt-4 flex items-center gap-2 text-xs text-muted">
@@ -549,12 +553,12 @@ export default function Home() {
             >
               Explore Karnataka <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <Link
+            {!STATIC_DEMO && <Link
               to="/register?role=business_owner"
               className="inline-flex items-center gap-2 rounded-sm border border-white/40 bg-white/10 px-7 py-3.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
             >
               Become a local partner
-            </Link>
+            </Link>}
           </div>
         </Container>
       </section>

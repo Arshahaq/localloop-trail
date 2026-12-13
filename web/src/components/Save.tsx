@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { Heart } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { api } from '../api';
+import { api, STATIC_DEMO } from '../api';
 import { useAuth } from '../auth';
 import { useToast } from '../toast';
 
@@ -16,6 +16,7 @@ export function SaveButton({ type, id, name }: { type: 'destination' | 'homestay
   const { user } = useAuth(); const nav = useNavigate(); const loc = useLocation(); const toast = useToast();
   const s = useSyncExternalStore(f => { subs.add(f); return () => subs.delete(f); }, () => saved);
   useEffect(() => { if (user && !loaded) loadWishlist(); if (!user && loaded) resetWishlist(); }, [user]);
+  if (STATIC_DEMO) return null;
   const on = s.has(key(type, id));
   const click = async (e: React.MouseEvent) => {
     e.preventDefault(); e.stopPropagation();

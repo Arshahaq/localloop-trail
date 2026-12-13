@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { List, Map as MapIcon, Sun, Leaf, MapPin, Clock, Users, BedDouble, Calendar, Sparkles } from 'lucide-react';
-import { api, label, fmtDate } from '../api';
+import { api, label, fmtDate, STATIC_DEMO } from '../api';
 import { Container, DemoTag, Empty, ErrorBox, Field, ListSkeleton, PageHead, Skeleton, Stars, Verified, inputCls, useFetch, useTitle } from '../components/ui';
 import { DestinationCard, ExperienceCard, GuideCard, HomestayCard } from '../components/Cards';
 import MapView, { type Pin } from '../components/MapView';
@@ -196,16 +196,18 @@ export function Homestays() {
   return (
     <Container className="py-12">
       <p className="eyebrow mb-2 text-sand-deep">Local Hospitality</p>
-      <PageHead title="Homestays" sub="Rooms, cottages and estate bungalows run by local hosts. Add dates to check availability." />
+      <PageHead title="Homestays" sub={STATIC_DEMO ? 'Sample listings and prices only. Live dates and booking availability are not available in this demo.' : 'Rooms, cottages and estate bungalows run by local hosts. Add dates to check availability.'} />
       <form role="search" onSubmit={e => e.preventDefault()} className="mb-8 grid gap-3 rounded-sm border border-line bg-white p-5 shadow-xs sm:grid-cols-3 lg:grid-cols-6 lg:items-end">
         <Field id="h-s" label="Search"><input id="h-s" type="search" value={f.search} onChange={e => set('search', e.target.value)} placeholder="Name or area" className={inputCls} /></Field>
         <Field id="h-d" label="Destination"><select id="h-d" value={f.destination} onChange={e => set('destination', e.target.value)} className={sel}><option value="">Anywhere</option>{(dests.data?.items ?? []).map(d => <option key={d.slug} value={d.slug}>{d.name}</option>)}</select></Field>
-        <Field id="h-in" label="Check-in"><input id="h-in" type="date" value={f.checkIn} onChange={e => set('checkIn', e.target.value)} className={inputCls} /></Field>
-        <Field id="h-out" label="Check-out"><input id="h-out" type="date" value={f.checkOut} min={f.checkIn} onChange={e => set('checkOut', e.target.value)} className={inputCls} /></Field>
+        {!STATIC_DEMO && <>
+          <Field id="h-in" label="Check-in"><input id="h-in" type="date" value={f.checkIn} onChange={e => set('checkIn', e.target.value)} className={inputCls} /></Field>
+          <Field id="h-out" label="Check-out"><input id="h-out" type="date" value={f.checkOut} min={f.checkIn} onChange={e => set('checkOut', e.target.value)} className={inputCls} /></Field>
+        </>}
         <Field id="h-g" label="Guests"><input id="h-g" type="number" min={1} max={30} value={f.guests} onChange={e => set('guests', e.target.value)} className={inputCls} /></Field>
         <Field id="h-sort" label="Sort"><select id="h-sort" value={f.sort} onChange={e => set('sort', e.target.value)} className={sel}><option value="price_asc">Price: low to high</option><option value="price_desc">Price: high to low</option><option value="rating">Top rated</option></select></Field>
       </form>
-      {list.error ? <ErrorBox message={list.error} retry={list.reload} /> : list.loading ? <ListSkeleton n={3} /> : !list.data!.items.length ? <Empty title="No homestays found">Try different dates or fewer guests.</Empty>
+      {list.error ? <ErrorBox message={list.error} retry={list.reload} /> : list.loading ? <ListSkeleton n={3} /> : !list.data!.items.length ? <Empty title="No homestays found">{STATIC_DEMO ? 'Try another search or destination.' : 'Try different dates or fewer guests.'}</Empty>
         : <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">{list.data!.items.map(h => <HomestayCard key={h.id} h={h} />)}</div>}
     </Container>
   );
@@ -259,14 +261,14 @@ export function Guides() {
   return (
     <Container className="py-12">
       <p className="eyebrow mb-2 text-sand-deep">Resident Experts</p>
-      <PageHead title="Local guides" sub="Guides who live in the destinations they show you." />
+      <PageHead title="Local guides" sub={STATIC_DEMO ? 'Sample guide profiles only. Booking availability is not checked in this demo.' : 'Guides who live in the destinations they show you.'} />
       <form role="search" onSubmit={e => e.preventDefault()} className="mb-8 grid gap-3 rounded-sm border border-line bg-white p-5 shadow-xs sm:grid-cols-4 sm:items-end">
         <Field id="g-s" label="Search"><input id="g-s" type="search" value={f.search} onChange={e => set('search', e.target.value)} placeholder="Name or speciality" className={inputCls} /></Field>
         <Field id="g-d" label="Destination"><select id="g-d" value={f.destination} onChange={e => set('destination', e.target.value)} className={sel}><option value="">Anywhere</option>{(dests.data?.items ?? []).map(d => <option key={d.slug} value={d.slug}>{d.name}</option>)}</select></Field>
         <Field id="g-l" label="Language"><select id="g-l" value={f.language} onChange={e => set('language', e.target.value)} className={sel}><option value="">Any</option>{['English', 'Kannada', 'Hindi', 'Kodava', 'Konkani'].map(l => <option key={l}>{l}</option>)}</select></Field>
-        <Field id="g-date" label="Available on"><input id="g-date" type="date" value={f.date} onChange={e => set('date', e.target.value)} className={inputCls} /></Field>
+        {!STATIC_DEMO && <Field id="g-date" label="Available on"><input id="g-date" type="date" value={f.date} onChange={e => set('date', e.target.value)} className={inputCls} /></Field>}
       </form>
-      {list.error ? <ErrorBox message={list.error} retry={list.reload} /> : list.loading ? <ListSkeleton /> : !list.data!.items.length ? <Empty title="No guides match">Try another language or date.</Empty> : <div className="grid gap-5 md:grid-cols-2">{list.data!.items.map(g => <GuideCard key={g.id} g={g} />)}</div>}
+      {list.error ? <ErrorBox message={list.error} retry={list.reload} /> : list.loading ? <ListSkeleton /> : !list.data!.items.length ? <Empty title="No guides match">{STATIC_DEMO ? 'Try another language or destination.' : 'Try another language or date.'}</Empty> : <div className="grid gap-5 md:grid-cols-2">{list.data!.items.map(g => <GuideCard key={g.id} g={g} />)}</div>}
     </Container>
   );
 }
@@ -307,10 +309,9 @@ export function GuideDetail() {
             <div className="rounded-sm border border-line bg-white p-4"><dt className="eyebrow text-muted">Specialisms</dt><dd className="mt-1.5 text-sm font-medium">{g.specializations.join(', ')}</dd></div>
             <div className="rounded-sm border border-line bg-white p-4"><dt className="eyebrow text-muted">Experience</dt><dd className="mt-1.5 text-sm font-medium">{g.years_experience} years</dd></div>
           </dl>
-          <p className="mt-5 flex items-center gap-2 text-sm text-muted">
-            <Calendar className="size-4 text-forest" aria-hidden />
-            Open on {g.available_days.length} upcoming days. The booking form checks every day you select.
-          </p>
+          {STATIC_DEMO
+            ? <p className="mt-5 flex items-center gap-2 text-sm text-muted"><Calendar className="size-4 text-forest" aria-hidden />Availability is not checked in this demo.</p>
+            : <p className="mt-5 flex items-center gap-2 text-sm text-muted"><Calendar className="size-4 text-forest" aria-hidden />Open on {g.available_days.length} upcoming days. The booking form checks every day you select.</p>}
           <h2 className="mt-10 text-3xl">Reviews</h2>
           {g.reviews.length ? <ul className="mt-4 space-y-4">{g.reviews.map((r: any, i: number) => <li key={i} className="rounded-sm border border-line bg-white p-5"><Stars value={r.rating} /><p className="mt-2">{r.body}</p><p className="mt-2 text-xs text-muted">{r.full_name}. Verified completed booking.</p></li>)}</ul> : <p className="mt-2 text-sm text-muted">No reviews yet.</p>}
         </div>

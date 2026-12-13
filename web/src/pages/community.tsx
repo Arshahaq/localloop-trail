@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
-import { api, label, money, ApiError } from '../api';
+import { api, label, money, ApiError, STATIC_DEMO } from '../api';
 import { Button, Container, ErrorBox, Field, PageHead, Skeleton, inputCls, useFetch, useTitle } from '../components/ui';
 import { useAuth, homeFor } from '../auth';
 import { useToast } from '../toast';
@@ -108,7 +108,7 @@ export function HiddenGems() {
         <p className="mb-6 max-w-prose text-muted">Registered community members can suggest hidden destinations, experiences, events and recommendations. We review every submission and don’t publish sensitive locations.</p>
         {user ? <SubmissionForm /> : (
           <div className="rounded-sm border border-line bg-white p-6">
-            <Link to="/login" state={{ from: '/hidden-gems' }} className="font-semibold text-forest underline">Log in</Link> or <Link to="/register" className="font-semibold text-forest underline">create an account</Link> to submit a place.
+            {STATIC_DEMO ? 'Submissions are disabled in this read-only demo.' : <><Link to="/login" state={{ from: '/hidden-gems' }} className="font-semibold text-forest underline">Log in</Link> or <Link to="/register" className="font-semibold text-forest underline">create an account</Link> to submit a place.</>}
           </div>
         )}
       </section>
@@ -184,7 +184,7 @@ export function Planner() {
         <div>
           {!plan ? <div className="rounded-sm border border-dashed border-line bg-white p-12 text-center text-muted">Your itinerary will appear here.</div> : (
             <div aria-live="polite">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-3xl">{plan.days.length}-day itinerary</h2><p className="text-sm">Estimated cost <strong>{money(plan.estimated_cost)}</strong>{plan.within_budget === true && <span className="text-forest"> · within budget</span>}{plan.within_budget === false && <span className="text-danger"> · over budget</span>}</p></div><Button onClick={save} loading={saving} variant="ghost">Save itinerary</Button></div>
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="text-3xl">{plan.days.length}-day itinerary</h2><p className="text-sm">Estimated cost <strong>{money(plan.estimated_cost)}</strong>{plan.within_budget === true && <span className="text-forest"> · within budget</span>}{plan.within_budget === false && <span className="text-danger"> · over budget</span>}</p></div><Button onClick={save} loading={saving} disabled={STATIC_DEMO} variant="ghost">{STATIC_DEMO ? 'Saving unavailable in demo' : 'Save itinerary'}</Button></div>
               <MapView pins={pins} height="h-64" />
               <ol className="mt-6 space-y-4">{plan.days.map((d: any) => <li key={d.day} className="rounded-sm border border-line bg-white p-5"><h3 className="text-xl">Day {d.day} · {d.destination}</h3><ul className="mt-2 divide-y divide-line text-sm">{d.items.map((i: any, k: number) => <li key={k} className="flex justify-between gap-3 py-2"><span><span className="capitalize text-muted">{i.type}</span> · {i.label}</span><span>{i.cost ? money(i.cost) : 'Free'}</span></li>)}</ul></li>)}</ol>
               <ul className="mt-4 space-y-1 text-sm text-muted">{plan.notes.map((n: string) => <li key={n}>{n}</li>)}</ul>

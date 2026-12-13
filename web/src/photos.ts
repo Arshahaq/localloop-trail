@@ -107,6 +107,42 @@ export const PHOTO_ATTRIBUTIONS: Record<string, { creator: string; sourceUrl: st
     license: 'CC BY-SA 4.0',
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   },
+  '/images/hero/karnataka-hero.jpg': {
+    creator: 'Pradyumnakp',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Mystic_Layers_of_Agumbe.jpg',
+    license: 'CC0 1.0',
+    licenseUrl: 'https://creativecommons.org/publicdomain/zero/1.0/',
+  },
+  '/images/destinations/udupi.jpg': {
+    creator: 'Ms Sarah Welch',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Sri_Krishna_Matha_(Monastery)_and_temple,_Udupi_Karnataka.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+  '/images/destinations/badami.jpg': {
+    creator: 'Sandip Dey',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Cave_Temple_3,_Badami.JPG',
+    license: 'CC BY 3.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/3.0/',
+  },
+  '/images/destinations/kemmangundi.jpg': {
+    creator: 'Dinesh Valke',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:..._view_from_Kemmangundi_(30311054433).jpg',
+    license: 'CC BY-SA 2.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/2.0/',
+  },
+  '/images/homestays/anegundi-guesthouse.jpg': {
+    creator: 'Vyacheslav Argenberg',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Hampi_village,_Karnataka,_India.jpg',
+    license: 'CC BY 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by/4.0/',
+  },
+  '/images/experiences/village-walk.jpg': {
+    creator: 'Ingo Mehling',
+    sourceUrl: 'https://commons.wikimedia.org/wiki/File:Anegundi_-_Rice_Farmers_-_2.jpg',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
 };
 
 export function slugifyTitle(title: string): string {

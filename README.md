@@ -21,7 +21,10 @@ npm run dev:web               (site on :5180, in a second terminal)
 Environment variables are documented in `.env.example`. No secrets are committed.
 Use a separate PostgreSQL database for this clone (for example `localloop_trail`). Do not point its seed script at a database containing data you want to keep: seeding clears and recreates demo records.
 
-The home page includes a mood-based destination finder and live inventory counts. Destination pages include a curated set of local highlights, map-search links, and richer stay/guide/experience cards. Added listings are explicitly sample data and are not real providers.
+The home page includes a mood-based destination finder and inventory counts. Destination pages include a curated set of local highlights, map-search links, and richer stay/guide/experience cards. Added listings are explicitly sample data and are not real providers.
+
+## Public static demo
+The Vercel build runs as a read-only frontend using the bundled, sanitized sample snapshot in `web/src/static-demo.json`; it does not connect to PostgreSQL or require an API deployment. Accounts, bookings, uploads and community submissions are disabled in this demo, while public directories, details, maps and the trip planner work from the bundled data. To refresh the snapshot locally, start the seeded API and run `node scripts/export-static-demo.mjs`.
 
 ## Demo accounts (seed data only, password `LocalLoop#Demo1`)
 `tourist@demo.localloop.test`, `host1|host2|host3@demo.localloop.test`, `admin@demo.localloop.test`. All providers are labelled "Sample data" in the UI; none are real businesses. Change or remove these before any real deployment.

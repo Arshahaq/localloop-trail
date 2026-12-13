@@ -1,9 +1,15 @@
+export const STATIC_DEMO = import.meta.env.VITE_STATIC_DEMO === 'true';
+
 export class ApiError extends Error {
   status: number;
   constructor(status: number, message: string) { super(message); this.status = status; }
 }
 
 export async function api<T = any>(path: string, opts: { method?: string; body?: unknown; form?: FormData } = {}): Promise<T> {
+  if (STATIC_DEMO) {
+    const { staticDemoApi } = await import('./staticDemo');
+    return await staticDemoApi(path, opts, (status, message) => new ApiError(status, message)) as T;
+  }
   const res = await fetch('/api' + path, {
     method: opts.method ?? (opts.body || opts.form ? 'POST' : 'GET'),
     credentials: 'same-origin',
