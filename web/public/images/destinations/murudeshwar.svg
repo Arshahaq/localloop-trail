@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustration of Murudeshwar by the Arabian Sea</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f2bc86"/><stop offset="1" stop-color="#f7e6bd"/></linearGradient>
+    <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#4f8790"/><stop offset="1" stop-color="#173f4c"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="930" cy="170" r="72" fill="#ffe5ae" opacity=".8"/>
+  <path d="M0 395 185 345l150 40 170-75 175 66 155-55 130 45 235-70v504H0Z" fill="#d49b6a"/>
+  <path d="M0 440q130-35 260 0t260 0 260 0 260 0 260 0v360H0Z" fill="url(#sea)"/>
+  <path d="M0 500q90-18 180 0t180 0 180 0 180 0 180 0 180 0 120 0M0 585q100-16 200 0t200 0 200 0 200 0 200 0 200 0" fill="none" stroke="#d7e8d9" stroke-opacity=".48" stroke-width="8"/>
+  <path d="M308 420h118v-92h-16v-70l-43-42-43 42v70h-16zm48-92v-57h22v57zm-34 46h90v46h-90z" fill="#f3d9ae"/>
+  <path d="M365 216v-35h11v35m-39-5 34-31 34 31" fill="none" stroke="#f3d9ae" stroke-width="9"/>
+  <path d="M0 700q160-45 320 0t320 0 320 0 240 0v100H0Z" fill="#153f3d" opacity=".78"/>
+</svg>

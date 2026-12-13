@@ -1,0 +1,6 @@
+node_modules
+dist
+server/uploads
+web/test-results
+web/e2e/results.json
+.env

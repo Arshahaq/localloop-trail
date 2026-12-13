@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustration of a Hoysala stone temple in Halebidu</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#b9d1c5"/><stop offset="1" stop-color="#f1dfbd"/></linearGradient>
+    <linearGradient id="stone" x2="0" y2="1"><stop stop-color="#987256"/><stop offset="1" stop-color="#624a3d"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="950" cy="155" r="62" fill="#f5d69c" opacity=".8"/>
+  <path d="M0 535q220-110 440 0t440 0 320 0v265H0Z" fill="#75836a"/>
+  <path d="M205 580h790v155H205z" fill="url(#stone)"/>
+  <path d="M155 576h890l-70-50H225z" fill="#b68e64"/>
+  <path d="M250 512h690l-54-54H304z" fill="#806047"/>
+  <path d="M315 455h560l-42-52H357z" fill="#b68e64"/>
+  <path d="M382 399h426l-30-45H412z" fill="#806047"/>
+  <path d="M455 350h280l-38-48H493z" fill="#b68e64"/>
+  <path d="M532 300h128v-80l-64-60-64 60z" fill="#806047"/>
+  <path d="M335 585v150m112-150v150m112-150v150m112-150v150m112-150v150m112-150v150" stroke="#d6b38a" stroke-width="18"/>
+  <path d="M215 620h770M215 669h770M215 715h770" stroke="#d0a779" stroke-width="10" stroke-dasharray="14 12"/>
+  <path d="M90 740q105-36 210 0t210 0 210 0 210 0 210 0 210 0v60H0Z" fill="#2f483c"/>
+</svg>

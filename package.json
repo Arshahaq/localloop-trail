@@ -1,0 +1,20 @@
+{
+  "name": "localloop",
+  "private": true,
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "db:migrate": "npm -w server run db:migrate",
+    "db:seed": "npm -w server run db:seed",
+    "dev:pg": "node scripts/ensure-pg.mjs",
+    "dev:server": "node scripts/ensure-pg.mjs && npm -w server run dev",
+    "dev:web": "npm -w web run dev",
+    "build": "npm -w web run build",
+    "test:e2e": "npm -w web run test:e2e"
+  },
+  "engines": {
+    "node": ">=22.9"
+  }
+}

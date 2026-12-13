@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustration of Bidar Fort and its gateways</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d5b29b"/><stop offset="1" stop-color="#f1ddba"/></linearGradient>
+    <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#9f6651"/><stop offset="1" stop-color="#653f37"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="920" cy="160" r="66" fill="#ffe0a6" opacity=".82"/>
+  <path d="M0 540q250-100 500 0t500 0 200 0v260H0Z" fill="#8d8a61"/>
+  <path d="M80 425h1040v320H80z" fill="url(#wall)"/>
+  <path d="M80 425q22-88 76-88t76 88m0 0q20-68 70-68t70 68m92 0q22-88 76-88t76 88m0 0q20-68 70-68t70 68m92 0q22-88 76-88t76 88" fill="#b47e60"/>
+  <path d="M425 745V570q0-154 175-154t175 154v175z" fill="#3f3632"/>
+  <path d="M505 745V590q0-88 95-88t95 88v155z" fill="#bc8b69"/>
+  <path d="M550 745V609q0-48 50-48t50 48v136z" fill="#4a3430"/>
+  <path d="M80 495h1040M80 530h345m350 0h385" fill="none" stroke="#ddb58d" stroke-width="12"/>
+  <path d="M0 740q150-42 300 0t300 0 300 0 300 0v60H0Z" fill="#43533d"/>
+</svg>

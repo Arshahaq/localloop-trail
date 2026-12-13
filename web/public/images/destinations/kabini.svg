@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title">
+  <title id="title">Illustration of Kabini backwaters at dusk</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d6a77a"/><stop offset="1" stop-color="#f1d5a5"/></linearGradient>
+    <linearGradient id="water" x2="0" y2="1"><stop stop-color="#638778"/><stop offset="1" stop-color="#294f4b"/></linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="870" cy="190" r="82" fill="#ffe6ad" opacity=".84"/>
+  <path d="M0 405 155 330l110 70 150-118 135 118 160-105 135 100 130-100 125 92v413H0Z" fill="#536f59"/>
+  <path d="M0 466q140-46 280 0t280 0 280 0 280 0 280 0v334H0Z" fill="url(#water)"/>
+  <path d="M0 548q100-20 200 0t200 0 200 0 200 0 200 0 200 0 200 0M0 644q130-16 260 0t260 0 260 0 260 0 160 0" fill="none" stroke="#d8d0ad" stroke-opacity=".55" stroke-width="8"/>
+  <path d="M175 485q-14-75 3-139m-24 47 28 20m4-52-30 20m90 104q-12-62 7-111m-20 37 25 17m3-43-24 18m676 95q-12-66 6-118m-23 42 23 19m6-47-24 18" fill="none" stroke="#283f35" stroke-width="15" stroke-linecap="round"/>
+  <path d="M0 740q170-52 340 0t340 0 340 0 180 0v60H0Z" fill="#243f35"/>
+</svg>
